@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- ═══ Primary SEO ═══ -->
-  <title>Paul Nehme Tekle, Software Engineer in Paris</title>
+  <title>Paul Nehme Tekle — Software Engineer · PNT.OS</title>
   <meta name="description" content="Paul Nehme Tekle is a Software Engineer in Paris, France. Software Engineer (alternance) at Aether Financial Services from October 2026, previously Software Engineering Team Lead at YOOVO. Open to full-time Software Engineer roles." />
   <meta name="keywords" content="Paul Nehme Tekle, Software Engineer, Software Engineer Paris, Software Engineering, Ingénieur logiciel, Ingénieur logiciel Paris, Angular, PHP, CodeIgniter, .NET, TypeScript, Paris, Alternance, Portfolio" />
   <meta name="author" content="Paul Nehme Tekle" />
@@ -18,28 +18,28 @@
   <meta property="og:url"         content="https://paulnehmetekle.com/" />
   <meta property="og:site_name"   content="Paul Nehme Tekle" />
   <meta property="og:title"       content="Paul Nehme Tekle — Software Engineer · Paris" />
-  <meta property="og:description" content="Watch six agents build this portfolio in front of you. Software Engineer in Paris: Angular, TypeScript, PHP, .NET." />
-  <meta property="og:image"       content="https://paulnehmetekle.com/og-card.jpg?v=3" />
-  <meta property="og:image:secure_url" content="https://paulnehmetekle.com/og-card.jpg?v=3" />
+  <meta property="og:description" content="A portfolio you can boot 🖥️ Power on PNT.OS — Software Engineer (Angular, TypeScript, PHP, .NET) in Paris." />
+  <meta property="og:image"       content="https://paulnehmetekle.com/og-card.jpg?v=2" />
+  <meta property="og:image:secure_url" content="https://paulnehmetekle.com/og-card.jpg?v=2" />
   <meta property="og:image:type"  content="image/jpeg" />
   <meta property="og:image:width"  content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt"   content="Paul Nehme Tekle, Software Engineer in Paris, on a blue enamel station sign with agent cursors around it" />
+  <meta property="og:image:alt"   content="Paul Nehme Tekle, Software Engineer — PNT.OS portfolio card with the Eiffel Tower at night" />
   <meta property="og:locale"      content="en_US" />
   <meta property="og:locale:alternate" content="fr_FR" />
 
   <!-- ═══ Twitter / X Card ═══ -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="Paul Nehme Tekle — Software Engineer · Paris" />
-  <meta name="twitter:description" content="Watch six agents build this portfolio in front of you. Software Engineer in Paris: Angular, TypeScript, PHP, .NET." />
-  <meta name="twitter:image"       content="https://paulnehmetekle.com/og-card.jpg?v=3" />
-  <meta name="twitter:image:alt"   content="Paul Nehme Tekle, Software Engineer in Paris, on a blue enamel station sign with agent cursors around it" />
+  <meta name="twitter:description" content="A portfolio you can boot 🖥️ Power on PNT.OS — Software Engineer (Angular, TypeScript, PHP, .NET) in Paris." />
+  <meta name="twitter:image"       content="https://paulnehmetekle.com/og-card.jpg?v=2" />
+  <meta name="twitter:image:alt"   content="Paul Nehme Tekle, Software Engineer — PNT.OS portfolio card with the Eiffel Tower at night" />
 
   <!-- ═══ Favicon ═══ -->
-  <link rel="icon"             href="/favicon.svg?v=3" type="image/svg+xml" />
-  <link rel="icon"             href="/favicon.svg?v=3" sizes="any" />
-  <link rel="apple-touch-icon" href="/favicon.svg?v=3" />
-  <meta name="theme-color" content="#123c8c" />
+  <link rel="icon"             href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon"             href="/favicon.svg" sizes="any" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <meta name="theme-color" content="#080b14" />
 
   <!-- ═══ JSON-LD Structured Data ═══ -->
   <script type="application/ld+json">
@@ -88,7 +88,7 @@
         "name": "Paul Nehme Tekle — Software Engineer in Paris",
         "isPartOf": { "@id": "https://paulnehmetekle.com/#website" },
         "mainEntity": { "@id": "https://paulnehmetekle.com/#paul" },
-        "dateModified": "2026-12-26"
+        "dateModified": "2026-11-04"
       },
       {
         "@type": "FAQPage",
@@ -112,225 +112,321 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/studio.css?v=1" />
-
-  <!-- One stylesheet per agent. The build switches them on one at a time. -->
-  <link rel="stylesheet" id="layer-layout" href="css/layout.css?v=1" />
-  <link rel="stylesheet" id="layer-type"   href="css/type.css?v=1" />
-  <link rel="stylesheet" id="layer-colour" href="css/colour.css?v=1" />
-  <script>
-    // Play the build on the first visit of a session. Without JavaScript, with reduced motion
-    // or on a link to a section, the finished page shows straight away.
-    (function () {
-      var d = document.documentElement, get = function (s, k) { try { return s.getItem(k); } catch (e) { return null; } };
-      var layers = ['layout', 'type', 'colour'].map(function (n) { return document.getElementById('layer-' + n); });
-      window.setLayers = function (on) { layers.forEach(function (l) { l.media = on ? 'all' : 'not all'; }); };
-      if (get(localStorage, 'theme') === 'night') d.dataset.theme = 'night';
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash || get(sessionStorage, 'built')) return;
-      d.classList.add('building', 'raw');
-      setLayers(false);
-      // If crew.js never arrives, show the finished page instead of an empty one
-      setTimeout(function () { if (!window.CREW) { d.classList.remove('building', 'raw'); setLayers(true); } }, 5000);
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="os.css?v=3" />
+  <link rel="stylesheet" href="world.css?v=27" />
+  <link rel="stylesheet" href="life.css?v=9" />
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="world">
+  <a class="skip-link" href="#profile">Skip to text profile</a>
+  <a class="skip-link" href="#desktop-icons">Skip to desktop</a>
+  <div class="os-backdrop"></div>
+  <div class="crt-vignette" aria-hidden="true"></div>
 
-  <div id="frame">
-  <div id="site">
+  <!-- ═══ POWER ON + LOGIN ═══ -->
+  <div class="power" id="power">
+    <div class="power-gate" id="power-gate">
+      <button class="power-btn" id="power-btn" type="button" aria-label="Power on PNT.OS">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg>
+      </button>
+      <p class="power-hint">PNT.OS · press to power on</p>
+      <p class="power-sub">best with sound on 🔊</p>
+      <p class="power-mobile">📱 Works on your phone — but it's a way better experience on a laptop 💻</p>
+    </div>
+    <div class="power-screen" aria-hidden="true">
+      <div class="boot-stage" id="boot-stage">
+        <div class="boot-title">PNT.OS · INITIALIZING SYSTEM</div>
+        <div class="boot-log" id="boot-log"></div>
+        <div class="boot-progress"><span id="boot-progress"></span></div>
+      </div>
+      <div class="login" id="login" hidden>
+        <div class="login-avatar">P<span>.</span><img data-photo alt="" /></div>
+        <div class="login-host">PNT.OS · paul's workstation</div>
+        <div class="login-field"><span>login</span><b id="login-user"></b></div>
+        <div class="login-field"><span>password</span><b id="login-pass"></b></div>
+        <div class="login-status" id="login-status"></div>
+      </div>
+      <div class="finale" id="finale" hidden>
+        <p class="finale-kicker">// welcome to</p>
+        <p class="finale-name" id="finale-name" aria-label="Paul Nehme Tekle"></p>
+        <p class="finale-role">&lt;Software Engineer /&gt;</p>
+      </div>
+    </div>
+    <button class="boot-skip" id="power-skip" type="button">Skip intro →</button>
+  </div>
 
-    <header class="top" data-b>
-      <a class="brand" href="#main">Paul Nehme Tekle</a>
-      <nav aria-label="Sections">
-        <a href="#career" data-i="nav.career">Career</a>
-        <a href="#skills" data-i="nav.skills">Skills</a>
-        <a href="#crew" data-i="nav.crew">The crew</a>
-        <a href="#contact" data-i="nav.contact">Contact</a>
-      </nav>
-      <button class="lang" type="button" data-ask="fr" lang="fr">Français</button>
+  <noscript>
+    <style>.power, .menubar, .desktop, .taskbar { display: none !important; } body.world { overflow: auto; height: auto; } .sr-profile { position: static !important; width: auto !important; height: auto !important; clip: auto !important; overflow: visible !important; margin: 0 auto !important; padding: 40px 24px !important; max-width: 760px; white-space: normal !important; }</style>
+  </noscript>
+
+  <!-- ═══ TEXT PROFILE ═══
+       Same content as the desktop windows, as plain HTML for search engines,
+       AI assistants and screen readers. Visually hidden while PNT.OS runs.
+       Keep it in sync when you edit the windows below. -->
+  <article class="sr-profile" id="profile" lang="en">
+    <header>
+      <h1>Paul Nehme Tekle — Software Engineer in Paris</h1>
+      <p>Software Engineer based in Paris, France. Software Engineer in alternance at <a href="https://aetherfs.com/">Aether Financial Services</a> from October 2026, previously Software Engineering Team Lead at YOOVO. Studying for a Master's in Web &amp; Mobile Development at Éstiam. Looking for a full-time software engineering role once the alternance ends.</p>
     </header>
 
-    <main id="main" tabindex="-1">
+    <section>
+      <h2>About</h2>
+      <p>Software engineer with a passion for delivering complete, production-ready solutions. I combine technical leadership, end-to-end software engineering across front end, back end and mobile, and a deep interest in AI to build systems that are not just functional — they're exceptional.</p>
+    </section>
 
-      <section class="hero band" data-b>
-        <div class="plaque" data-by="type" data-note="note.plaque">
-          <h1 id="name">Paul Nehme Tekle</h1>
-          <p class="role" id="role" data-i="hero.role">Software Engineer, Paris</p>
+    <section>
+      <h2>Experience</h2>
+      <h3>Software Engineer (Alternance) — Aether Financial Services, Paris · from October 2026</h3>
+      <p>Aether Financial Services is an independent Paris-based financial services firm working on private debt and capital-markets deals, the valuation of financial instruments, and digital services for corporate actions. Software engineering with Angular on the front end and PHP CodeIgniter on the back end.</p>
+      <h3>Software Engineering Team Lead — YOOVO, Beirut · 2024–2026</h3>
+      <ul>
+        <li>Led a software engineering team: sprint planning, code reviews, and quality assurance.</li>
+        <li>Drove architecture decisions for performance, scalability and maintainability.</li>
+        <li>Built features using Angular, React.js and C# .NET with MySQL/SQL databases.</li>
+        <li>Designed and deployed an Agentic AI system that automated development workflows, drastically cutting delivery time.</li>
+        <li>Configured CI/CD with Jenkins and managed AWS production deployments.</li>
+      </ul>
+      <h3>Freelance Software Engineer · 2023–present</h3>
+      <p>Web and mobile applications built end-to-end for clients, from design through deployment, with Angular, React Native, Laravel, Django, FastAPI and Ionic.</p>
+      <h4>NutriClinic — Clinic Management System (private client project)</h4>
+      <p>A management system for a nutrition clinic: clients, packages, appointments, consultations, payments, expenses, staff and an audit log. Built with Next.js, TypeScript, a REST API with zod validation, Prisma and PostgreSQL.</p>
+      <h4>WCN · Wheel In Crypto — Final Year Project, 2023–2024</h4>
+      <p>A cryptocurrency driver reward system that automatically rewards drivers for safe, efficient driving: Angular + .NET web app, Angular Ionic + .NET mobile app, Solidity smart contracts for rewards, and precise GPS tracking with Google Maps.</p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <ul>
+        <li>Master's in Web &amp; Mobile Development — Éstiam, Paris (2025–present)</li>
+        <li>Bachelor's in Computer Science — Université Antonine, Beirut (2021–2024)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <p><strong>Languages:</strong> JavaScript, TypeScript, C#, Python, Java, C++, PHP, Solidity, HTML, CSS/SCSS.</p>
+      <p><strong>Frameworks:</strong> Angular, React.js, React Native, .NET, CodeIgniter, Django, FastAPI, Laravel, Ionic, Next.js, Blockly.</p>
+      <p><strong>Cloud &amp; DevOps:</strong> AWS, Azure, Jenkins, CI/CD, Git.</p>
+      <p><strong>AI:</strong> Agentic AI, Machine Learning, LLMs, automation.</p>
+      <p><strong>Spoken languages:</strong> English (B2, IELTS), French (intermediate).</p>
+    </section>
+
+    <section>
+      <h2>Frequently asked questions</h2>
+      <h3>Who is Paul Nehme Tekle?</h3>
+      <p>A Software Engineer based in Paris. From October 2026 he is a Software Engineer in alternance at Aether Financial Services (Angular, PHP CodeIgniter); before that he was Software Engineering Team Lead at YOOVO (2024–2026).</p>
+      <h3>What is Paul Nehme Tekle's job title?</h3>
+      <p>Software Engineer, based in Paris, France.</p>
+      <h3>Is Paul Nehme Tekle open to work?</h3>
+      <p>He will be looking for a full-time software engineering role in Paris once his alternance at Aether Financial Services ends.</p>
+      <h3>How can I contact him?</h3>
+      <p>Email <a href="mailto:Nehmehabib@hotmail.com">Nehmehabib@hotmail.com</a>, phone +33 7 76 24 84 51, <a href="https://www.linkedin.com/in/paul-nehme-tekle-86a382207/">LinkedIn</a> or <a href="https://github.com/nehmetekle">GitHub</a>. CV: <a href="uploads/Paul%20Nehme%20Tekle%20-%20CV.pdf?v=4">English (PDF)</a> · <a href="uploads/Paul%20Nehme%20Tekle%20-%20CV%20(FR).pdf?v=3">français (PDF)</a>.</p>
+    </section>
+
+    <section lang="fr">
+      <h2>En français</h2>
+      <p>Paul Nehme Tekle est ingénieur logiciel à Paris. À partir d'octobre 2026, il est ingénieur logiciel en alternance chez Aether Financial Services (Angular, PHP CodeIgniter). Auparavant, il a dirigé l'équipe d'ingénierie logicielle de YOOVO (2024–2026). Il prépare un Master Développement Web et Mobile à l'Éstiam et recherchera un poste en CDI à l'issue de son alternance.</p>
+    </section>
+  </article>
+
+  <!-- ═══ MENU BAR ═══ -->
+  <header class="menubar">
+    <a href="./" class="menubar-logo">◆ PNT<span>.</span>OS</a>
+    <span class="menubar-user">paul@pnt — Software Engineer</span>
+    <nav class="menubar-right" aria-label="Exit">
+      <button type="button" id="sound-toggle" aria-pressed="true">♪ sound</button>
+      <button type="button" data-open="contact">Hire me</button>
+      <button type="button" id="logout">Log out</button>
+      <time id="clock" class="menubar-clock"></time>
+    </nav>
+  </header>
+
+  <!-- ═══ DESKTOP ═══ -->
+  <main class="desktop" id="desktop">
+    <canvas class="wallpaper" id="wallpaper" aria-hidden="true"></canvas>
+
+    <ul class="desktop-icons" id="desktop-icons" aria-label="Desktop">
+      <!-- filled from APPS in world.js -->
+    </ul>
+
+    <!-- Desktop widgets (filled in by life.js) -->
+    <aside class="widgets" id="widgets" aria-label="Desktop widgets">
+      <section class="widget widget-clock">
+        <p class="widget-greet" id="w-greet"></p>
+        <p class="widget-time" id="w-time"></p>
+        <p class="widget-date" id="w-date"></p>
+        <p class="widget-weather" id="w-weather" hidden></p>
+        <p class="widget-status" id="w-status"></p>
+      </section>
+      <button class="sticky" type="button" data-open="contact">Full-time after my alternance? 👀<br>→ let's talk!</button>
+    </aside>
+  </main>
+
+  <!-- ═══ TASKBAR ═══ -->
+  <footer class="taskbar">
+    <button class="taskbar-start" id="taskbar-start" type="button" aria-label="Open terminal" title="Open terminal">❯_</button>
+    <div class="taskbar-windows" id="taskbar-windows" aria-label="Open windows"></div>
+    <span class="bug-count" id="bug-count" hidden></span>
+    <span class="taskbar-hint">tip: type <code>help</code> in the terminal</span>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       WINDOW CONTENT — edit text here
+  ═══════════════════════════════════════ -->
+
+  <template id="tpl-readme">
+    <div class="doc">
+      <p class="doc-kicker">// welcome.md</p>
+      <h2>Hey, I'm Paul<span class="accent">.</span></h2>
+      <p><strong>Software Engineer</strong> in Paris, shipping production-ready web &amp; mobile apps.</p>
+      <p>This is my desktop. Have a look around:</p>
+      <ul class="doc-list">
+        <li><b>Double-click</b> (or tap) an icon to open it</li>
+        <li><b>Drag</b> windows by their title bar (on desktop)</li>
+        <li>Open the <b>terminal</b> and type <code>help</code></li>
+      </ul>
+      <p class="doc-muted">In a hurry? <button type="button" class="link" data-open="contact">Get in touch</button> or <a href="uploads/Paul%20Nehme%20Tekle%20-%20CV.pdf?v=4" target="_blank" rel="noopener">grab my CV ↗</a></p>
+    </div>
+  </template>
+
+  <template id="tpl-about">
+    <div class="doc">
+      <p class="doc-kicker">// about.txt</p>
+      <figure class="polaroid"><img data-photo alt="Paul Nehme Tekle" /><figcaption>me, probably debugging ☕</figcaption></figure>
+      <h2>Building the future, <span class="accent">one commit at a time.</span></h2>
+      <p>Software engineer with a passion for delivering complete, production-ready solutions. I combine technical leadership, end-to-end software engineering across front end, back end and mobile, and a deep interest in AI to build systems that are not just functional — they're exceptional.</p>
+      <p>Currently based in Paris, pursuing a Master's in Web &amp; Mobile Development at Éstiam alongside an alternance as a Software Engineer at Aether Financial Services, starting October 2026. Before that, I led the software engineering team at YOOVO — where I shipped an Agentic AI system that fundamentally changed how our team ships features.</p>
+      <div class="stat-row">
+        <div><b>3+</b><span>years of experience</span></div>
+        <div><b>15+</b><span>projects delivered</span></div>
+        <div><b>10+</b><span>technologies</span></div>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-career">
+    <div class="doc">
+      <p class="doc-kicker">// career/ — missions 2023 → present</p>
+      <article class="mission mission-current">
+        <div class="mission-head">
+          <h3><a class="company-link" href="https://aetherfs.com/" target="_blank" rel="noopener">Aether Financial Services ↗</a></h3>
+          <span data-start="2026-10-26">Alternance · Present</span>
         </div>
-        <div class="intro">
-          <div class="intro-text" data-by="content" data-note="note.intro">
-            <p class="lead" id="lead" data-i="hero.lead">I build web and mobile products from first sketch to production. I'm a software engineer at Aether Financial Services, and before that I led the software engineering team at YOOVO.</p>
-            <p class="more" data-i="hero.more">Three years in, I've delivered more than 15 projects across front end, back end, mobile and deployment. I'm also studying for a Master's in Web and Mobile Development at Éstiam.</p>
-            <p class="actions">
-              <a class="btn" id="cta" href="mailto:Nehmehabib@hotmail.com" data-i="hero.email">Email me</a>
-              <a class="btn btn-line" href="uploads/Paul%20Nehme%20Tekle%20-%20CV.pdf?v=4" target="_blank" rel="noopener" data-i="hero.cv">CV in English (PDF)</a>
-              <a class="btn btn-line" href="uploads/Paul%20Nehme%20Tekle%20-%20CV%20(FR).pdf?v=3" target="_blank" rel="noopener" data-i="hero.cvfr">CV in French (PDF)</a>
-            </p>
+        <p class="mission-role">Software Engineer · Paris</p>
+        <p>An independent Paris-based financial services firm working on private debt and capital-markets deals, the valuation of financial instruments, and digital services for corporate actions.</p>
+        <ul class="doc-list">
+          <li>Joining as a Software Engineer in alternance, working with Angular on the front end and PHP CodeIgniter on the back end</li>
+        </ul>
+        <div class="chips"><span>Angular</span><span>PHP</span><span>CodeIgniter</span><span>TypeScript</span></div>
+      </article>
+      <article class="mission">
+        <div class="mission-head">
+          <h3>YOOVO</h3>
+          <span>2024 — 2026</span>
+        </div>
+        <p class="mission-role">Software Engineering Team Lead · Beirut</p>
+        <ul class="doc-list">
+          <li>Led a software engineering team — sprint planning, code reviews, and quality assurance</li>
+          <li>Drove architecture decisions for performance, scalability and maintainability</li>
+          <li>Built features using Angular, React.js, C# .NET with MySQL/SQL databases</li>
+          <li>Designed and deployed an <strong>Agentic AI system</strong> that automated dev workflows, drastically cutting delivery time</li>
+          <li>Configured CI/CD via Jenkins and managed AWS production deployments</li>
+        </ul>
+        <div class="chips"><span>Angular</span><span>C# .NET</span><span>AWS</span><span>Jenkins</span><span>Python</span><span>Agentic AI</span><span>Raspberry Pi</span></div>
+      </article>
+      <article class="mission">
+        <div class="mission-head">
+          <h3>Freelance</h3>
+          <span>2023 — Present</span>
+        </div>
+        <p class="mission-role">Software Engineer · Remote</p>
+        <ul class="doc-list">
+          <li>Designed and built multiple web and mobile applications end-to-end</li>
+          <li>Crafted responsive front-end interfaces paired with scalable back-end architectures</li>
+          <li>Integrated third-party APIs, cloud databases, and external services</li>
+          <li>Managed full lifecycles — from discovery through testing and production deployment</li>
+        </ul>
+        <div class="sub-project">
+          <h4>NutriClinic — Clinic Management System <span class="tag-private">🔒 private client project</span></h4>
+          <p>A management system for a nutrition clinic: clients, packages, appointments, consultations, payments, expenses, staff and an audit log. Built in stages — a clickable demo first, then a real REST API and database.</p>
+          <div class="flow" aria-label="Architecture">
+            <span>React UI</span><i>→</i><span>Next.js API routes</span><i>→</i><span>zod validation</span><i>→</i><span>Prisma</span><i>→</i><span>PostgreSQL</span>
           </div>
-          <img class="photo" src="uploads/profile.jpeg" width="400" height="400" alt="Portrait of Paul Nehme Tekle" />
         </div>
-      </section>
-
-      <section class="career band" id="career" data-by="colour" data-note="note.career">
-        <h2 data-b data-i="career.title">Career and studies</h2>
-        <ul class="legend" data-b>
-          <li class="is-work" data-i="legend.work">Jobs</li>
-          <li class="is-study" data-i="legend.study">Studies</li>
-          <li class="is-free" data-i="legend.free">Freelance</li>
-        </ul>
-        <ol class="line">
-          <li class="stop stop-next" data-b>
-            <p class="when" data-i="next.when">Next stop</p>
-            <div class="what">
-              <h3 data-i="next.title">A full-time software engineering role in Paris</h3>
-              <p data-i="next.text">That's where all three lines are heading once my alternance (work-study contract) ends. If you're hiring, <a href="#contact">let's talk early</a>.</p>
-            </div>
-          </li>
-          <li class="stop on-work" data-b>
-            <p class="when" data-i="aether.when">Oct 2026 to now</p>
-            <div class="what">
-              <h3><a href="https://aetherfs.com/" target="_blank" rel="noopener">Aether Financial Services</a></h3>
-              <p class="job" data-i="aether.job">Software Engineer (alternance), Paris</p>
-              <p class="more" data-i="aether.text">An independent Paris firm working on private debt and capital-markets deals, the valuation of financial instruments, and digital services for corporate actions. I work with Angular on the front end and PHP CodeIgniter on the back end.</p>
-              <p class="stack">Angular, TypeScript, PHP, CodeIgniter</p>
-            </div>
-          </li>
-          <li class="stop on-study" data-b>
-            <p class="when" data-i="estiam.when">2025 to now</p>
-            <div class="what">
-              <h3>Éstiam</h3>
-              <p class="job" data-i="estiam.job">Master's in Web and Mobile Development, Paris</p>
-            </div>
-          </li>
-          <li class="stop on-work starts" data-b>
-            <p class="when">2024 – 2026</p>
-            <div class="what">
-              <h3>YOOVO</h3>
-              <p class="job" data-i="yoovo.job">Software Engineering Team Lead, Beirut</p>
-              <p data-i="yoovo.ai">Designed and deployed an <strong>agentic AI system</strong> that automated our development workflows and drastically cut delivery time.</p>
-              <ul class="more">
-                <li data-i="yoovo.1">Led the software engineering team: sprint planning, code reviews and quality assurance.</li>
-                <li data-i="yoovo.2">Drove architecture decisions for performance, scalability and maintainability.</li>
-                <li data-i="yoovo.3">Built features with Angular, React.js and C# .NET on MySQL/SQL databases.</li>
-                <li data-i="yoovo.4">Set up CI/CD with Jenkins and managed production deployments on AWS.</li>
-              </ul>
-              <p class="stack">Angular, React.js, C# .NET, Python, MySQL, Jenkins, AWS, Raspberry Pi</p>
-            </div>
-          </li>
-          <li class="stop on-free starts" data-b>
-            <p class="when" data-i="free.when">2023 to now</p>
-            <div class="what">
-              <h3 data-i="free.title">Freelance</h3>
-              <p class="job" data-i="free.job">Software Engineer, remote</p>
-              <p data-i="free.text">Web and mobile applications built end to end for clients, from discovery to production.</p>
-              <div class="projects">
-                <article>
-                  <h4>NutriClinic</h4>
-                  <p data-i="nutri.text">A management system for a nutrition clinic: clients, packages, appointments, consultations, payments, expenses, staff and an audit log. Private client project.</p>
-                  <p class="stack">Next.js, TypeScript, zod, Prisma, PostgreSQL</p>
-                </article>
-                <article>
-                  <h4>Wheel In Crypto</h4>
-                  <p data-i="wcn.text">Rewards drivers in cryptocurrency for safe, efficient driving, using GPS tracking and smart contracts. My final year project, 2023 – 2024.</p>
-                  <p class="stack">Angular, Ionic, .NET, Solidity, Google Maps</p>
-                </article>
-              </div>
-              <p class="stack more" data-i="free.stack">Also: React Native, Laravel, Django, FastAPI</p>
-            </div>
-          </li>
-          <li class="stop on-study starts" data-b>
-            <p class="when">2021 – 2024</p>
-            <div class="what">
-              <h3>Université Antonine</h3>
-              <p class="job" data-i="antonine.job">Bachelor's in Computer Science, Beirut</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section class="skills band" id="skills" data-by="layout" data-note="note.skills">
-        <h2 data-b data-i="skills.title">Skills</h2>
-        <div class="strip s-blue" data-b>
-          <h3 data-i="skills.lang">Languages</h3>
-          <ul><li><span>TypeScript</span></li><li><span>JavaScript</span></li><li><span>C#</span></li><li><span>PHP</span></li><li><span>Python</span></li><li><span>Java</span></li><li><span>C++</span></li><li><span>Solidity</span></li><li><span>HTML</span></li><li><span>CSS / SCSS</span></li></ul>
+        <div class="sub-project">
+          <h4>WCN · Wheel In Crypto <span class="tag-date">2023 — 2024</span></h4>
+          <p>A platform that automatically rewards drivers in cryptocurrency for safe, efficient driving.</p>
+          <ul class="doc-list">
+            <li>Architecture: Angular + .NET (web) and Angular Ionic + .NET (mobile)</li>
+            <li>Smart contracts for automatic rewards based on driving behavior</li>
+            <li>Precise GPS tracking via Google Maps</li>
+            <li>Complete project management from front-end to blockchain back-end</li>
+          </ul>
+          <div class="flow" aria-label="Architecture">
+            <span>Ionic mobile app</span><i>→</i><span>GPS tracking</span><i>→</i><span>.NET API</span><i>→</i><span>Solidity smart contract</span><i>→</i><span>crypto reward</span>
+          </div>
         </div>
-        <div class="strip s-green" data-b>
-          <h3 data-i="skills.frame">Frameworks</h3>
-          <ul><li><span>Angular</span></li><li><span>React.js</span></li><li><span>React Native</span></li><li><span>Next.js</span></li><li><span>.NET</span></li><li><span>CodeIgniter</span></li><li><span>Laravel</span></li><li><span>Django</span></li><li><span>FastAPI</span></li><li><span>Ionic</span></li><li><span>Blockly</span></li></ul>
-        </div>
-        <div class="strip s-orange" data-b>
-          <h3 data-i="skills.cloud">Cloud and DevOps</h3>
-          <ul><li><span>AWS</span></li><li><span>Azure</span></li><li><span>Jenkins</span></li><li><span>CI/CD</span></li><li><span>Git</span></li></ul>
-        </div>
-        <div class="strip s-pink" data-b>
-          <h3 data-i="skills.ai">AI</h3>
-          <ul><li><span data-i="skills.agentic">Agentic AI</span></li><li><span>LLMs</span></li><li><span>Machine learning</span></li><li><span data-i="skills.auto">Automation</span></li></ul>
-        </div>
-        <div class="strip s-yellow" data-b>
-          <h3 data-i="skills.design">Design and planning</h3>
-          <ul><li><span>Figma</span></li><li><span>Photoshop</span></li><li><span>Illustrator</span></li><li><span>Jira</span></li><li><span>ClickUp</span></li><li><span>Microsoft 365</span></li></ul>
-        </div>
-        <dl class="facts" data-b>
-          <div><dt data-i="facts.speak">I speak</dt><dd data-i="facts.speak.v">English (B2, IELTS) and French (intermediate)</dd></div>
-          <div><dt data-i="facts.cert">Certified</dt><dd>Microsoft AI Skills (Microsoft AI Tour), IELTS B2</dd></div>
-          <div><dt data-i="facts.prog">In progress</dt><dd data-i="facts.prog.v">Machine Learning with Python (Anaconda), Agentic AI</dd></div>
-        </dl>
-      </section>
+        <div class="chips"><span>Angular</span><span>React Native</span><span>Next.js</span><span>.NET</span><span>Solidity</span><span>Laravel</span><span>Django</span><span>FastAPI</span><span>Ionic</span><span>PostgreSQL</span></div>
+      </article>
+    </div>
+  </template>
 
-      <section class="crew band more" id="crew" data-b data-by="lead" data-note="note.crew">
-        <div class="crew-text">
-          <h2 data-i="crew.title">Built by a crew of agents</h2>
-          <p data-i="crew.1">At YOOVO I designed an agentic AI system that automated how our team shipped features. This site plays with the same idea: one lead splits the brief, specialists each own a layer, and nothing goes live until the checks pass.</p>
-          <p data-i="crew.2">The build is a scripted animation, not a live AI model. The rest is real: the code in the editor is this page's own source, and the checks run in your browser.</p>
-          <p class="actions">
-            <button class="btn" type="button" data-ask="replay" data-i="crew.replay">Watch the build</button>
-            <button class="btn btn-line" type="button" data-ask="xray" data-i="crew.xray">Show who built what</button>
-          </p>
-        </div>
-        <ul class="crew-list">
-          <li><b class="n n-lead">1</b><strong>Lead</strong><span data-i="job.lead">Splits the brief, merges the work</span></li>
-          <li><b class="n n-content">2</b><strong data-i="name.content">Content</strong><span data-stat="content" data-i="job.content">Writes the HTML</span></li>
-          <li><b class="n n-layout">3</b><strong data-i="name.layout">Layout</strong><span data-stat="layout" data-i="job.layout">Places everything on the grid</span></li>
-          <li><b class="n n-type">4</b><strong data-i="name.type">Type</strong><span data-stat="type" data-i="job.type">Sets the typeface and sizes</span></li>
-          <li><b class="n n-colour">5</b><strong data-i="name.colour">Colour</strong><span data-stat="colour" data-i="job.colour">Paints the lines and the signs</span></li>
-          <li><b class="n n-checks">6</b><strong data-i="name.checks">Checks</strong><span data-stat="checks" data-i="job.checks">Rejects anything that fails</span></li>
-        </ul>
-      </section>
+  <template id="tpl-skills">
+    <div class="doc doc-code">
+      <p class="cmd"><span class="prompt">paul@pnt:~$</span> ./skills.sh --all</p>
+      <div class="skill-group"><p class="skill-key">languages</p><div class="chips"><span>JavaScript</span><span>TypeScript</span><span>C#</span><span>Python</span><span>Java</span><span>C++</span><span>PHP</span><span>Solidity</span><span>HTML</span><span>CSS / SCSS</span></div></div>
+      <div class="skill-group"><p class="skill-key">frameworks</p><div class="chips"><span>Angular</span><span>React.js</span><span>React Native</span><span>.NET</span><span>CodeIgniter</span><span>Django</span><span>FastAPI</span><span>Laravel</span><span>Ionic</span><span>Blockly</span></div></div>
+      <div class="skill-group"><p class="skill-key">cloud_devops</p><div class="chips"><span>AWS</span><span>Azure</span><span>Jenkins</span><span>CI/CD</span><span>Git</span><span>ClickUp</span></div></div>
+      <div class="skill-group"><p class="skill-key">ai</p><div class="chips chips-accent"><span>Agentic AI</span><span>Machine Learning</span><span>LLMs</span><span>Automation</span></div></div>
+      <div class="skill-group"><p class="skill-key">design_mgmt</p><div class="chips"><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>Jira</span><span>Microsoft 365</span></div></div>
+      <p class="cmd"><span class="prompt">paul@pnt:~$</span> cat certifications.log</p>
+      <ul class="cert-log">
+        <li><span class="ok">[DONE]</span> Microsoft AI Skills — Microsoft AI Tour</li>
+        <li><span class="ok">[DONE]</span> IELTS B2 — English Proficiency</li>
+        <li><span class="warn">[ .. ]</span> Machine Learning with Python — Anaconda</li>
+        <li><span class="warn">[ .. ]</span> Agentic AI Certification</li>
+      </ul>
+    </div>
+  </template>
 
-      <section class="faq band more" id="faq" data-b data-by="content" data-note="note.faq">
-        <h2 data-i="faq.title">Common questions</h2>
-        <div class="faq-list">
-          <details><summary data-i="faq.q1">Who is Paul Nehme Tekle?</summary><p data-i="faq.a1">A software engineer based in Paris. Since October 2026 he has been a Software Engineer in alternance at Aether Financial Services, working with Angular and PHP CodeIgniter. Before that he was Software Engineering Team Lead at YOOVO in Beirut (2024 – 2026).</p></details>
-          <details><summary data-i="faq.q2">What does he work with?</summary><p data-i="faq.a2">Angular, TypeScript, PHP and CodeIgniter, C# .NET, React and React Native, Next.js, Python, Solidity, MySQL and PostgreSQL, with CI/CD on Jenkins and deployments on AWS.</p></details>
-          <details><summary data-i="faq.q3">Is he open to work?</summary><p data-i="faq.a3">He is in alternance at Aether Financial Services and will be looking for a full-time software engineering role in Paris once it ends.</p></details>
-          <details><summary data-i="faq.q4">How can I contact him?</summary><p data-i="faq.a4">By email at Nehmehabib@hotmail.com, by phone at +33 7 76 24 84 51, or on LinkedIn.</p></details>
-        </div>
-      </section>
+  <template id="tpl-education">
+    <div class="doc">
+      <p class="doc-kicker">// education/</p>
+      <article class="mission">
+        <div class="mission-head"><h3>Éstiam</h3><span>2025 — Present</span></div>
+        <p class="mission-role">Master's in Web &amp; Mobile Development · Paris, France</p>
+      </article>
+      <article class="mission">
+        <div class="mission-head"><h3>Université Antonine</h3><span>2021 — 2024</span></div>
+        <p class="mission-role">Bachelor's in Computer Science · Beirut, Lebanon</p>
+      </article>
+    </div>
+  </template>
 
-      <section class="contact band" id="contact" data-b data-by="checks" data-note="note.contact">
-        <h2 data-i="contact.title">Next stop: your team?</h2>
-        <p class="mail"><a href="mailto:Nehmehabib@hotmail.com">Nehmehabib@hotmail.com</a></p>
-        <ul class="ways">
-          <li><a href="tel:+33776248451">+33 7 76 24 84 51</a></li>
-          <li><a href="https://www.linkedin.com/in/paul-nehme-tekle-86a382207/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/nehmetekle" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="uploads/Paul%20Nehme%20Tekle%20-%20CV.pdf?v=4" target="_blank" rel="noopener" data-i="hero.cv">CV in English (PDF)</a></li>
-          <li><a href="uploads/Paul%20Nehme%20Tekle%20-%20CV%20(FR).pdf?v=3" target="_blank" rel="noopener" data-i="hero.cvfr">CV in French (PDF)</a></li>
-        </ul>
-      </section>
-    </main>
+  <template id="tpl-contact">
+    <div class="doc">
+      <p class="doc-kicker">// contact.app</p>
+      <h2>Let's build something <span class="accent">great together.</span></h2>
+      <p>From October 2026 I'm in alternance at Aether Financial Services as a Software Engineer. Once it ends I'll be looking for a full-time Software Engineer role — so if you're hiring, let's talk early.</p>
+      <div class="contact-rows">
+        <a href="mailto:Nehmehabib@hotmail.com"><span>Email</span>Nehmehabib@hotmail.com</a>
+        <a href="tel:+33776248451"><span>Phone</span>(+33) 7 76 24 84 51</a>
+        <a href="https://www.linkedin.com/in/paul-nehme-tekle-86a382207/" target="_blank" rel="noopener"><span>LinkedIn</span>Paul Nehme Tekle ↗</a>
+        <a href="https://github.com/nehmetekle" target="_blank" rel="noopener"><span>GitHub</span>github.com/nehmetekle ↗</a>
+        <a href="uploads/Paul%20Nehme%20Tekle%20-%20CV.pdf?v=4" target="_blank" rel="noopener"><span>CV</span>Download PDF (EN) ↗</a>
+        <a href="uploads/Paul%20Nehme%20Tekle%20-%20CV%20(FR).pdf?v=3" target="_blank" rel="noopener"><span>CV (FR)</span>Télécharger le PDF ↗</a>
+      </div>
+      <div class="contact-actions">
+        <button class="btn btn-ghost copy-email" type="button" data-email="Nehmehabib@hotmail.com">Copy email</button>
+      </div>
+    </div>
+  </template>
 
-    <footer class="foot band" data-b>
-      <p lang="fr">Paul Nehme Tekle est ingénieur logiciel à Paris, en alternance chez Aether Financial Services depuis octobre 2026. Auparavant, il a dirigé l'équipe d'ingénierie logicielle de YOOVO (2024 – 2026). Il prépare un Master Développement Web et Mobile à l'Éstiam.</p>
-      <p data-i="foot.old">The previous version of this site was a desktop operating system. <a href="os.html">You can still boot it</a>.</p>
-    </footer>
-
-  </div>
-  </div>
-
-  <script src="fr.js?v=1" defer></script>
-  <script src="crew.js?v=1" defer></script>
+  <script src="fx.js?v=7"></script>
+  <script src="skyline.js?v=7"></script>
+  <script src="life.js?v=16"></script>
+  <script src="friends.js?v=3"></script>
+  <script src="game.js?v=3"></script>
+  <script src="world.js?v=26"></script>
 </body>
 </html>

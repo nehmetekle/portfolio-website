@@ -1,33 +1,79 @@
 <!DOCTYPE html>
-<!-- Source for /og-card.jpg, the link preview on WhatsApp, LinkedIn, X, Slack…
-     Serve the site locally, open this at 1200×630 and screenshot it. -->
+<!-- Source for /og-card.png, the link preview on WhatsApp, LinkedIn, X, Slack…
+     Open as card.html?time=night at 1200×630 and screenshot it. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <title>Social card</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=block" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #0c1b33; font-family: 'Bricolage Grotesque', sans-serif;
-    background: #f6f9f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3Cpath d='M0 .5h112M0 56.500h112M.5 0v56M56.500 56v56' stroke='%238aa3b5' stroke-opacity='.45' fill='none'/%3E%3C/svg%3E") 4px 4px; }
-  .sign { position: absolute; left: 60px; top: 64px; width: 1080px; padding: 56px 54px 44px; border-radius: 12px; background: #123c8c; color: #fff; box-shadow: inset 0 0 0 8px #123c8c, inset 0 0 0 12px #fff; }
-  h1 { font-size: 134px; font-weight: 700; line-height: 0.95; letter-spacing: -0.037em; white-space: nowrap; }
-  .sign p { margin-top: 20px; font-size: 42px; font-weight: 500; line-height: 1.2; }
-  .photo { position: absolute; left: 60px; top: 396px; width: 176px; height: 176px; border-radius: 12px; }
-  .line { position: absolute; left: 276px; top: 420px; font-size: 42px; font-weight: 600; line-height: 1.16; letter-spacing: -0.02em; background: #f6f9f9; padding: 10px 16px; }
-  .cur { position: absolute; }
-  .cur svg { display: block; width: 38px; height: 42px; }
-  .cur b { position: absolute; left: 27px; top: 34px; padding: 5px 15px 7px; border-radius: 6px 20px 20px 20px; background: var(--c); font-size: 24px; font-weight: 650; white-space: nowrap; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #05070d; font-family: 'DM Mono', monospace; }
+  #wallpaper { position: absolute; inset: 0; width: 1200px; height: 630px; image-rendering: pixelated; }
+
+  /* Darken the left side so the text reads over the sky */
+  .shade {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(5,7,13,0.92) 0%, rgba(5,7,13,0.78) 42%, rgba(5,7,13,0) 68%);
+  }
+  .frame { position: absolute; inset: 18px; border: 1.5px solid rgba(255,255,255,0.1); border-radius: 18px; }
+
+  .bar {
+    position: absolute; top: 18px; left: 18px; right: 18px; height: 44px;
+    display: flex; align-items: center; gap: 10px; padding: 0 22px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(8,11,20,0.7); border-radius: 18px 18px 0 0;
+    color: #dde3ef; font-size: 15px; letter-spacing: 0.06em;
+  }
+  .bar b { color: #ff334d; font-weight: 500; }
+  .bar em { font-style: normal; }
+  .bar span { margin-left: auto; color: #dde3ef; }
+
+  .content { position: absolute; left: 70px; top: 118px; width: 780px; }
+  .who { display: flex; align-items: center; gap: 26px; }
+  .photo {
+    width: 132px; height: 132px; border-radius: 50%; object-fit: cover;
+    border: 4px solid #ff334d; box-shadow: 0 0 40px rgba(255,51,77,0.45);
+  }
+  h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 64px; line-height: 0.98; white-space: nowrap;
+    letter-spacing: -0.035em; text-transform: uppercase; color: #fff;
+  }
+  h1 i { font-style: normal; color: #ff334d; }
+  .role { margin-top: 30px; font-size: 30px; color: #ff8c42; }
+  .role span { color: #3d4a66; }
+  .meta { margin-top: 14px; font-size: 19px; color: #9aa4bf; }
+
+  .prompt {
+    position: absolute; left: 70px; bottom: 58px;
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 20px; border: 1.5px solid rgba(255,51,77,0.55); border-radius: 10px;
+    background: rgba(8,11,20,0.75); color: #dde3ef; font-size: 20px;
+  }
+  .prompt .p { color: #ff334d; }
+  .caret { display: inline-block; width: 11px; height: 22px; background: #ff334d; vertical-align: middle; }
 </style>
 </head>
 <body>
-  <div class="sign"><h1>Paul Nehme Tekle</h1><p>Software Engineer, Paris</p></div>
-  <img class="photo" src="../uploads/profile.jpeg" alt="" />
-  <p class="line">Watch six agents build<br>this site in front of you.</p>
-  <script>
-    [['4 Type', '#ff9152', 724, 206], ['5 Colour', '#4fd09a', 1000, 292], ['2 Content', '#ff86b8', 846, 494], ['6 Checks', '#b7a0ff', 1010, 424]].forEach(([n, c, x, y]) => {
-      document.body.insertAdjacentHTML('beforeend', `<div class="cur" style="--c:${c};left:${x}px;top:${y}px"><svg viewBox="0 0 22 24"><path d="M2 2l6.200 18.500 3.400-7.400 7.600-2.900z" fill="${c}" stroke="#0c1b33" stroke-width="1.6" stroke-linejoin="round"/></svg><b>${n}</b></div>`);
-    });
-  </script>
+  <canvas id="wallpaper"></canvas>
+  <div class="shade"></div>
+  <div class="frame"></div>
+  <div class="bar"><em>◆ PNT<b>.</b>OS</em> <span>paulnehmetekle.com</span></div>
+
+  <div class="content">
+    <div class="who">
+      <img class="photo" src="../uploads/profile.jpeg" alt="" />
+      <h1>Paul Nehme<br>Tekle<i>.</i></h1>
+    </div>
+    <p class="role"><span>&lt;</span>Software Engineer<span> /&gt;</span></p>
+    <p class="meta">Angular · TypeScript · PHP · .NET · Paris, France</p>
+  </div>
+
+  <div class="prompt"><span class="p">paul@pnt:~$</span> boot portfolio <span class="caret"></span></div>
+
+  <!-- Same Paris skyline as the site's wallpaper, drawn once -->
+  <script>const FX = { reduceMotion: true };</script>
+  <script src="../skyline.js"></script>
+  <script>SKYLINE.start(document.getElementById('wallpaper'));</script>
 </body>
 </html>
