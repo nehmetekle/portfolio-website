@@ -379,6 +379,7 @@ const FRIENDS = (() => {
   }, { once: true });
 
   return {
+    BUG_SVG,
     weatherReport: () => weatherText,
     bugsReport: () => `🐛 bugs fixed so far: <span class="warn">${bugsFixed}</span> <span class="muted">(${userSquashes} by you)</span>`,
   };

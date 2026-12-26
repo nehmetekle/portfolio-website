@@ -83,6 +83,10 @@ const SKYLINE = (() => {
   const layers = { sky: null, far: null, landmark: null, near: null };
   let look = null, lastRender = 0;
 
+  // While the agents build the desktop: how much of each part is up, from 0 to 1.
+  // null once the city is finished.
+  let site = null;
+
   function windowsFor(r, w, h, stepX, stepY, chance) {
     const out = [];
     for (let wy = 5; wy < h - 3; wy += stepY) {
@@ -253,14 +257,15 @@ const SKYLINE = (() => {
     }
 
     const far = clearLayer(layers.far), lm = clearLayer(layers.landmark), near = clearLayer(layers.near);
-    const winLit = (w, warm, cool) => (w.on && dark > 0.4 ? (w.warm ? warm : cool) : null);
+    const power = site ? site.lights : 1;   // the city has no electricity until it's built
+    const winLit = (w, warm, cool) => (w.on && dark > 0.4 && power > 0.5 ? (w.warm ? warm : cool) : null);
 
     // Far skyline (hazy)
     far.fillStyle = css(mix(mix(bottom, [30, 26, 46], 0.55), [14, 12, 26], dark * 0.6));
     for (const b of scene.far) far.fillRect(b.x, ground - b.h, b.w, b.h);
 
     // Eiffel Tower: bronze by day with a sunlit side, gold at night with a soft halo
-    const lit = clamp01((0.1 - e) / 0.25);
+    const lit = clamp01((0.1 - e) / 0.25) * power;
     const { towerX, towerH, towerHalf } = scene;
     if (lit > 0.2) {
       const cy = ground - towerH * 0.45;
@@ -315,7 +320,16 @@ const SKYLINE = (() => {
     const shift = k => Math.round((mouse.x - 0.5) * k);
     const { dark } = look;
 
-    c.drawImage(layers.sky.el, -PAD, 0);
+    if (site) {
+      // The sky is painted from the top down, with a rough brush edge
+      c.clearRect(0, 0, W, H);
+      for (let x = 0; x < W; x += 3) {
+        const rough = Math.abs(Math.sin(x * 12.9898) * 43758.5453) % 1;
+        const h = Math.min(H, Math.round(site.sky * (H + 26) - rough * 26));
+        if (h > 0) c.drawImage(layers.sky.el, x + PAD, 0, 3, h, x, 0, 3, h);
+      }
+      c.globalAlpha = clamp01((site.sky - 0.8) * 5);
+    } else c.drawImage(layers.sky.el, -PAD, 0);
 
     // Stars twinkle in four groups, so there are only four colours to set per frame
     if (look.starAlpha > 0.15) {
@@ -343,8 +357,58 @@ const SKYLINE = (() => {
       for (const [px, py] of cl.puffs) c.fillRect(x + Math.round(px * cl.w * 0.7), Math.round(cl.y - 2 - py * 3), Math.round(cl.w * 0.3), 3);
     }
 
+    c.globalAlpha = 1;
+    if (site) { drawSite(now, shift); return; }
     c.drawImage(layers.far.el, shift(8) - PAD, 0);
     drawParis(now, shift);
+  }
+
+  // The city going up: rooftops rise out of the ground, the tower grows row by row
+  function drawSite(now, shift) {
+    const { ground, towerX, towerH, towerHalf, far, near } = scene;
+    c.save();
+    c.beginPath(); c.rect(0, 0, W, ground); c.clip();
+    if (site.far > 0) c.drawImage(layers.far.el, shift(8) - PAD, Math.round((1 - site.far) * Math.max(...far.map(b => b.h))));
+
+    if (site.tower > 0) {
+      const tx = towerX + shift(12);
+      const up = site.tower >= 1 ? ground : Math.round((towerH + 7) * site.tower);
+      c.drawImage(layers.landmark.el, 0, ground - up, W + PAD * 2, up + 1, shift(12) - PAD, ground - up, W + PAD * 2, up + 1);
+      if (site.tower < 1) {
+        // Scaffolding on both sides, a little taller than the finished part
+        const topRow = Math.min(towerH, up + 5);
+        c.fillStyle = 'rgba(255,140,66,0.75)';
+        for (const s of [-1, 1]) {
+          for (let row = 0; row < topRow; row++) {
+            const edge = Math.round(towerHalfAt(row / towerH, towerHalf)) + 3;
+            c.fillRect(tx + s * edge, ground - row, 1, 1);
+            if (row % 7 === 0) c.fillRect(s > 0 ? tx + edge - 2 : tx - edge, ground - row, 3, 1);
+          }
+        }
+        // Welding sparks where the work is
+        for (let i = 0; i < 5; i++) {
+          c.fillStyle = Math.random() < 0.5 ? '#ffffff' : '#ffd25e';
+          c.fillRect(tx + Math.round((Math.random() * 2 - 1) * (towerHalfAt(Math.min(1, up / towerH), towerHalf) + 2)), ground - up + Math.round(Math.random() * 3), 1, 1);
+        }
+      }
+    }
+
+    near.forEach((b, i) => {
+      const p = clamp01(site.near * 1.5 - (i / near.length) * 0.5);
+      if (!p) return;
+      const e = 1 - (1 - p) ** 3, full = b.h + b.roof + 3;
+      c.drawImage(layers.near.el, b.x + PAD, ground - full, b.w, full, b.x + shift(16), Math.round(ground - full * e), b.w, full);
+    });
+    c.restore();
+
+    if (site.far > 0) {
+      c.globalAlpha = clamp01(site.far * 2);
+      c.fillStyle = look.water;
+      c.fillRect(0, ground + 1, W, H - ground);
+      c.fillStyle = look.bank;
+      c.fillRect(0, ground, W, 1);
+      c.globalAlpha = 1;
+    }
   }
 
   function drawParis(now, shift) {
@@ -438,5 +502,28 @@ const SKYLINE = (() => {
     renderLayers();
   }
 
-  return { start, setWeather };
+  /* ─── Building site, driven by agents.js ── */
+  // Pass { sky, far, near, tower, lights } from 0 to 1, or null when the city is finished
+  function construct(state) {
+    const relight = !state || !site || state.lights !== site.lights;
+    site = state ? { ...state } : null;
+    if (!scene) return;
+    if (relight) renderLayers();
+    draw(performance.now());
+  }
+
+  // Where the tower stands, in page pixels
+  function tower() {
+    if (!scene) return null;
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: r.left + scene.towerX * PX,
+      ground: r.top + scene.ground * PX,
+      height: scene.towerH * PX,
+      halfAt: f => towerHalfAt(f, scene.towerHalf) * PX,
+      night: look.dark > 0.4,
+    };
+  }
+
+  return { start, setWeather, construct, tower };
 })();

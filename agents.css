@@ -1,0 +1,160 @@
+/* ════════════════════════════════════════
+   PNT.OS agents — six robots build the desktop
+════════════════════════════════════════ */
+
+/* Nothing is on the desktop until an agent puts it there */
+.constructing .menubar,
+.constructing .taskbar,
+.constructing .desk-icon,
+.constructing .widget,
+.constructing .sticky { visibility: hidden; }
+.constructing .placed { visibility: visible; }
+.constructing .widgets,
+.crew-built .widgets { opacity: 1; transform: none; transition: none; }
+.constructing .desktop { pointer-events: none; }
+
+.agents {
+  position: fixed;
+  inset: 0;
+  z-index: 5500;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ── The robots: Byte's colleagues ────── */
+.agent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 54px;
+  height: 57px;
+  z-index: 3;
+  will-change: transform;
+}
+.agent-body { position: relative; z-index: 2; transition: rotate 0.2s ease; animation: agent-hover 1.5s ease-in-out infinite alternate; }
+.agent:nth-child(even) .agent-body { animation-duration: 1.9s; }
+@keyframes agent-hover { from { translate: 0 -2px; } to { translate: 0 3px; } }
+.agent svg { display: block; overflow: visible; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.5)); }
+.agent-flame { transform-box: fill-box; transform-origin: 50% 0; animation: agent-flame 0.16s steps(2) infinite; }
+@keyframes agent-flame { 50% { transform: scaleY(0.45); } }
+.agent-name {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 3px);
+  transform: translateX(-50%);
+  padding: 1px 7px 2px;
+  border-radius: 4px;
+  background: rgba(8,11,20,0.85);
+  color: var(--c);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.agent-say {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: calc(100% + 26px);
+  width: max-content;
+  max-width: 210px;
+  padding: 8px 12px;
+  border-radius: 12px 12px 12px 3px;
+  background: #f4f6fb;
+  color: #11162a;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.4);
+  animation: bubble 0.3s var(--ease-out);
+}
+.agent-say[hidden] { display: none; }
+.agent:has(.agent-say:not([hidden])) { z-index: 6; }
+.agent.near-right .agent-say { left: auto; right: 50%; border-radius: 12px 12px 3px 12px; }
+.agent.near-top .agent-say { bottom: auto; top: calc(100% + 10px); border-radius: 3px 12px 12px 12px; }
+.agent.near-top .agent-name { bottom: auto; top: calc(100% + 2px); }
+.agent.near-top .agent-say { top: calc(100% + 28px); }
+
+/* What a robot is carrying hangs below it */
+.agent-cargo { position: absolute; z-index: 1; left: 50%; top: 46px; transform: translateX(-50%); }
+.agents .desk-icon { visibility: visible; width: 104px; padding: 6px 2px 5px; gap: 4px; white-space: nowrap; }
+.agents .agent-cargo .desk-icon { animation: cargo 0.5s ease-in-out infinite alternate; transform-origin: 50% 0; }
+@keyframes cargo { from { rotate: -5deg; } to { rotate: 5deg; } }
+.agent-cargo .pet-sprite { filter: none; }
+.agent-cargo .p-eyes, .agent-cargo .p-mouth, .agent-cargo .p-led { opacity: 0.15; animation: none; }
+
+.agents .spark { position: absolute; left: 0; top: 0; width: 5px; height: 5px; z-index: 4; }
+.agents .zap { position: absolute; left: 0; top: 0; height: 4px; z-index: 2; transform-origin: 0 50%; background: linear-gradient(90deg, transparent, var(--c) 20%, #fff); }
+.agents .bug { z-index: 2; }
+
+/* ── agents.app: who is doing what ────── */
+.crew-app {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: min(500px, 40vw);
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255,51,77,0.45);
+  border-radius: 10px;
+  background: var(--bg-alt);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.6), 0 0 30px rgba(255,51,77,0.1);
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+.crew-app .win-bar { cursor: default; color: var(--text); }
+.crew-body { padding: 14px 16px 16px; background: #05070d; font-size: 0.8rem; line-height: 1.55; }
+.crew-rows li { display: grid; grid-template-columns: 72px minmax(0, 1fr) 84px; align-items: center; gap: 12px; padding: 3px 0; }
+.crew-rows b { font-weight: 500; color: var(--c); }
+.crew-rows span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #97a3c2; }
+.crew-rows .busy span { color: var(--text); }
+.crew-rows i { height: 7px; border-radius: 2px; background: rgba(255,255,255,0.09); overflow: hidden; }
+.crew-rows u { display: block; width: 100%; height: 100%; background: var(--c); transform: scaleX(0); transform-origin: 0 50%; }
+.crew-log {
+  height: 6.3em;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-hi);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  color: #97a3c2;
+}
+.crew-log p { flex: none; }
+.crew-log p:last-child { color: var(--text); }
+.crew-log b { font-weight: 500; color: var(--c); }
+.crew-total { height: 3px; background: rgba(255,255,255,0.08); }
+.crew-total span { display: block; height: 100%; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, var(--red), var(--orange)); }
+
+.crew-skip {
+  position: fixed;
+  z-index: 6500;
+  right: max(24px, 2vw);
+  bottom: 64px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-hi);
+  border-radius: 4px;
+  background: rgba(8,11,20,0.85);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+.crew-skip:hover { color: #fff; border-color: var(--red); }
+
+/* ── Phones: smaller robots, and one status strip above the taskbar ── */
+@media (max-width: 720px) {
+  .agent { width: 40px; height: 42px; }
+  .agent svg { width: 40px; height: 42px; }
+  .agent-name { font-size: 0.66rem; }
+  .agent-say { max-width: 160px; font-size: 0.78rem; }
+  .agent-cargo { top: 34px; }
+  .agents .desk-icon { width: 74px; font-size: 0.66rem; }
+  .crew-app { left: 8px; right: 8px; top: auto; bottom: 54px; width: auto; transform: none; }
+  .crew-app .win-bar, .crew-rows { display: none; }
+  .crew-body { padding: 10px 108px 10px 12px; font-size: 0.74rem; }
+  .crew-log { height: 1.6em; margin: 0; padding: 0; border: 0; }
+  .crew-log p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .crew-skip { right: 13px; bottom: 59px; min-height: 32px; padding: 4px 10px; font-size: 0.72rem; }
+}

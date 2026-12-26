@@ -297,13 +297,14 @@ const HELP = [
   ['weather',     'weather',       'live weather in Paris'],
   ['bugs',        'bugs',          'how many bugs got fixed'],
   ['byte',        'byte',          'call Byte over'],
+  ['agents',      'agents',        'watch the agents build this again'],
   ['matrix',      'matrix',        'follow the white rabbit'],
   ['hack',        'hack',          'don\'t.'],
   ['clear',       'clear',         'clear the screen'],
   ['exit',        'exit',          'log out and reboot'],
 ];
 // Shortcut buttons pinned to the top of the terminal
-const QUICK_CMDS = ['help', 'whoami', 'about', 'career', 'skills', 'contact', 'play', 'matrix', 'clear'];
+const QUICK_CMDS = ['help', 'whoami', 'about', 'career', 'skills', 'contact', 'play', 'agents', 'matrix', 'clear'];
 
 const runButton = (label, cmd) =>
   `<button type="button" class="term-run" data-cmd="${cmd}">${escapeHtml(label)}</button>`;
@@ -352,6 +353,8 @@ const COMMANDS = {
   bugs: () => FRIENDS.bugsReport(),
   byte: () => { LIFE.pet.poke(); return '<span class="muted">Byte: beep boop! 🤖</span>'; },
 
+  agents: () => { setTimeout(AGENTS.rebuild, 500); return '<span class="muted">calling the agents…</span>'; },
+
   matrix: () => { FX.matrix(desktop); return '<span class="muted">wake up, visitor… (click to exit)</span>'; },
 
   hack: (args, print) => {
@@ -374,7 +377,7 @@ const COMMANDS = {
 });
 Object.assign(COMMANDS, {
   experience: COMMANDS.career, work: COMMANDS.career, projects: COMMANDS.career, hire: COMMANDS.contact,
-  logout: COMMANDS.exit, reboot: COMMANDS.exit, game: COMMANDS.play, '?': COMMANDS.help,
+  logout: COMMANDS.exit, reboot: COMMANDS.exit, rebuild: COMMANDS.agents, game: COMMANDS.play, '?': COMMANDS.help,
 });
 
 function createTerminal() {
@@ -492,6 +495,11 @@ function openStartupWindows() {
   setTimeout(openFromHash, 500);
 }
 
+// The agents build the desktop first, unless the visitor has already seen it this session
+function showDesktop() {
+  AGENTS.willBuild ? AGENTS.build(openStartupWindows) : openStartupWindows();
+}
+
 /* ─── Live Paris wallpaper + sound toggle ── */
 if (!SKYLINE.start(document.getElementById('wallpaper'))) {
   document.getElementById('wallpaper').remove();
@@ -528,7 +536,7 @@ if (!SKYLINE.start(document.getElementById('wallpaper'))) {
 
   if (sessionStorage.getItem('pnt-logged-in') || FX.reduceMotion) {
     power.remove();
-    openStartupWindows();
+    showDesktop();
     return;
   }
 
@@ -546,7 +554,7 @@ if (!SKYLINE.start(document.getElementById('wallpaper'))) {
     // Start the desktop only once the fade is done, so the two don't fight for frames
     setTimeout(() => {
       power.remove();
-      openStartupWindows();
+      showDesktop();
     }, 600);
   }
   function onKey(e) {
@@ -583,7 +591,7 @@ if (!SKYLINE.start(document.getElementById('wallpaper'))) {
       ['ok',   '[  OK  ] Starting agentic-ai.service'],
       ['ok',   '[  OK  ] Restoring career/ (2023 — present)'],
       ['warn', '[ INFO ] Locating user… Paris, FR'],
-      ['ok',   '[  OK  ] Reached target: portfolio.target'],
+      ['warn', AGENTS.willBuild ? '[ INFO ] No desktop yet. Sending in the agents…' : '[  OK  ] Reached target: portfolio.target'],
     ];
     const BOOT_START = 1000, LINE_MS = 140;
     BOOT_LINES.forEach(([cls, text], i) => at(BOOT_START + i * LINE_MS, () => {

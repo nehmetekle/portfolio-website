@@ -114,6 +114,7 @@ const LIFE = (() => {
   const CLICK_LINES = [
     'Hi! I\'m Byte, Paul\'s desktop robot 🤖',
     'Paul built me between two deploys.',
+    'Six agents put this desktop together. Type <code>agents</code> to watch them again.',
     'psst… type <code>matrix</code> in the terminal',
     'I run on coffee and Agentic AI ☕',
     'Paul is looking for a full-time role after his alternance — tell your recruiter friends!',
@@ -438,7 +439,7 @@ const LIFE = (() => {
   });
 
   return {
-    toast, unlock, achievementsReport, pet,
+    toast, unlock, achievementsReport, pet, updateWidgets, SPRITE,
     idleFor: () => Date.now() - lastInput,
     saverOn: () => Boolean(saver),
   };
