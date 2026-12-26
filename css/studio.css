@@ -1,0 +1,135 @@
+/* The studio: everything around the page while the crew works on it.
+   Nothing here styles the finished page. */
+body { margin: 0; }
+.skip-link { position: absolute; left: 16px; top: -80px; z-index: 200; padding: 12px 18px; border-radius: 6px; background: #0c1b33; color: #fff; font: 600 1rem/1.2 'Bricolage Grotesque', sans-serif; }
+.skip-link:focus { top: 12px; }
+#main:focus { outline: none; }
+
+.studio, .dock, .cursors, .tag {
+  --s-bg: #0b1730; --s-panel: #101f3f; --s-rule: #2a3d66; --s-text: #eaf0fa; --s-dim: #a3b3d1;
+  font: 400 0.95rem/1.45 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  box-sizing: border-box;
+}
+.studio *, .dock *, .cursors * { box-sizing: border-box; }
+.studio button, .dock button { font: inherit; cursor: pointer; }
+.studio :focus-visible, .dock :focus-visible { outline: 3px solid #ffc800; outline-offset: 2px; }
+
+/* While building, the page lives on an artboard: same width as the window, scaled down */
+.building body { overflow: hidden; background: #0b1730; }
+.building #frame {
+  position: fixed; inset: 0 auto auto 0; z-index: 2;
+  width: 100vw; height: 100vh; height: 100dvh;
+  overflow: hidden; background: #fff; color: #000;
+  transform-origin: 0 0;
+}
+.building:not(.staged) #frame { visibility: hidden; }
+.building.raw #site { padding: 20px 28px; }
+.building [data-b]:not(.in) { display: none !important; }
+.building .top { position: relative; }
+
+.studio { position: fixed; inset: 0; z-index: 1; color: var(--s-text); }
+.studio.leaving > * { opacity: 0; transition: opacity 0.35s; }
+
+.st-bar { position: absolute; inset: 0 0 auto; height: 52px; padding: 0 24px; display: flex; align-items: center; gap: 10px; }
+.st-bar strong { font-weight: 600; }
+.st-bar .st-time { color: var(--s-dim); font-variant-numeric: tabular-nums; }
+.st-bar button { min-height: 36px; padding: 0 14px; border: 1px solid var(--s-rule); border-radius: 6px; background: transparent; color: var(--s-text); }
+.st-bar button:hover { border-color: var(--s-text); }
+.st-bar button[aria-pressed='true'] { background: var(--s-text); color: #0b1730; }
+.st-bar .st-gap { margin-left: auto; }
+
+.st-side { position: absolute; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.st-log { flex: 0 0 34%; margin: 0; padding: 0; list-style: none; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 9px; -webkit-mask-image: linear-gradient(transparent, #000 34px); mask-image: linear-gradient(transparent, #000 34px); }
+.st-log li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; animation: rise 0.3s ease-out; }
+.st-log li:not(:last-child) { color: var(--s-dim); }
+.st-log b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #0c1b33; font-size: 0.82rem; font-weight: 700; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+.st-ed { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 10px; background: var(--s-panel); overflow: hidden; }
+.st-tabs { display: flex; flex: none; border-bottom: 1px solid var(--s-rule); font-size: 0.85rem; }
+.st-tabs span { padding: 9px 12px 8px; color: var(--s-dim); white-space: nowrap; }
+.st-tabs .on { color: var(--s-text); box-shadow: inset 0 -3px var(--c); }
+.st-code { flex: 1; min-height: 0; margin: 0; padding: 12px 0 12px 14px; overflow: hidden; font: 400 0.78rem/1.6 'DM Mono', ui-monospace, monospace; color: #cfdaf0; white-space: pre; tab-size: 2; }
+.st-code i { font-style: normal; }
+.st-code .k { color: #8fc7ff; } .st-code .v { color: #ffd479; } .st-code .c { color: #8396ba; } .st-code .bad { color: #ff9b9b; } .st-code .ok { color: #7fe0b4; }
+
+.st-map { position: absolute; left: 0; right: 0; bottom: 0; }
+.st-map svg { display: block; width: 100%; height: 100%; }
+.st-map text { font: 500 12px 'Bricolage Grotesque', sans-serif; fill: var(--s-dim); }
+.st-map .train text { font-weight: 700; fill: #0c1b33; text-anchor: middle; }
+
+/* The brief */
+.st-brief { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; padding: 24px; background: #0b1730; transition: opacity 0.35s, visibility 0.35s; }
+.st-brief.gone { opacity: 0; visibility: hidden; }
+.st-brief > div { width: min(760px, 100vw - 48px); }
+.st-brief .ask { margin: 0 0 30px; font-size: clamp(1.6rem, 4vw, 2.7rem); font-weight: 600; line-height: 1.18; letter-spacing: -0.02em; }
+.st-brief .ask .rest { visibility: hidden; }
+.st-brief .ask i { display: inline-block; width: 0.09em; height: 1em; margin: 0 -0.17em 0 0.08em; vertical-align: -0.14em; background: #ffc800; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.st-brief .go { display: flex; flex-wrap: wrap; gap: 12px; }
+.st-brief button { position: relative; overflow: hidden; min-height: 52px; padding: 0 24px; border: 2px solid #ffc800; border-radius: 8px; background: #ffc800; color: #0c1b33; font-size: 1.05rem; font-weight: 650; }
+.st-brief button.quiet { border-color: var(--s-rule); background: transparent; color: var(--s-text); font-weight: 500; }
+.st-brief button.quiet:hover { border-color: var(--s-text); }
+.st-brief .auto::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 5px; background: #0c1b33; transform-origin: 0 0; animation: fill var(--auto, 4s) linear both; }
+@keyframes fill { from { transform: scaleX(0); } }
+.st-brief small { display: block; margin-top: 22px; color: var(--s-dim); font-size: 0.95rem; }
+
+/* Cursors, selections and the scan line float above everything */
+.cursors { position: fixed; inset: 0; z-index: 120; overflow: hidden; pointer-events: none; view-transition-name: crew; }
+.cur { position: absolute; left: 0; top: 0; will-change: transform; transition: opacity 0.25s; }
+.cur svg { display: block; width: 22px; height: 24px; filter: drop-shadow(0 1px 2px rgba(12, 27, 51, 0.45)); }
+.cur .who { position: absolute; left: 15px; top: 19px; padding: 3px 9px 4px; border-radius: 4px 12px 12px 12px; background: var(--c); color: #0c1b33; font-size: 0.85rem; font-weight: 650; line-height: 1.25; white-space: nowrap; box-shadow: 0 2px 8px rgba(12, 27, 51, 0.28); }
+.cur .say { display: block; max-width: 230px; font-weight: 450; white-space: normal; width: max-content; }
+.cur .say:empty { display: none; }
+.cur.idle { opacity: 0; }
+.cur.flip .who { left: auto; right: 0; border-radius: 12px 4px 12px 12px; }
+.cur > div { animation: hover 2.8s ease-in-out infinite alternate; }
+.cur:nth-child(even) > div { animation-duration: 3.7s; animation-direction: alternate-reverse; }
+@keyframes hover { to { transform: translate(3px, 5px); } }
+.sel { position: absolute; left: 0; top: 0; border: 2px solid var(--c); border-radius: 3px; transition: opacity 0.2s; }
+.sel::before, .sel::after { content: ''; position: absolute; width: 8px; height: 8px; border: 2px solid var(--c); background: #fff; }
+.sel::before { left: -5px; top: -5px; } .sel::after { right: -5px; bottom: -5px; }
+.guides { position: absolute; display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.4%; animation: rise 0.3s; }
+.guides i { background: rgba(95, 195, 242, 0.1); border-inline: 1px solid rgba(60, 160, 215, 0.45); }
+.scan { position: absolute; height: 3px; background: #b7a0ff; box-shadow: 0 0 0 1px rgba(12, 27, 51, 0.35); }
+
+/* Ask the crew */
+.dock { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.building .dock { display: none; }
+.dock-btn { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px 0 16px; border: 2px solid #fff; border-radius: 99px; background: #0c1b33; color: #fff; font-weight: 600 !important; box-shadow: 0 6px 22px rgba(12, 27, 51, 0.3); }
+.dock-btn:hover { background: #1b3157; }
+.dock-btn i { display: flex; gap: 3px; }
+.dock-btn i b { width: 5px; height: 18px; border-radius: 3px; background: var(--c); }
+.dock-panel { width: min(350px, 100vw - 40px); padding: 18px; border: 2px solid #fff; border-radius: 14px; background: #0c1b33; color: #eaf0fa; box-shadow: 0 14px 44px rgba(12, 27, 51, 0.36); }
+.dock-panel[hidden] { display: none; }
+.dock-panel p { margin: 0 0 12px; color: #eaf0fa; }
+.dock-panel button { display: grid; grid-template-columns: 26px 1fr; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 6px 8px; border: 0; border-top: 1px solid #2a3d66; background: none; color: #fff; text-align: left; }
+.dock-panel button:hover { background: #1b3157; }
+.dock-panel button b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #0c1b33; font-size: 0.85rem; }
+.dock .dock-note { margin: 0; max-width: 250px; padding: 11px 16px; border: 2px solid #fff; border-radius: 14px 14px 4px 14px; background: #0c1b33; color: #eaf0fa; box-shadow: 0 6px 22px rgba(12, 27, 51, 0.3); animation: rise 0.35s ease-out; }
+.dock .dock-note[hidden] { display: none; }
+.dock[aria-busy='true'] .dock-btn { opacity: 0.6; }
+
+/* Who built what */
+.tag { position: absolute; z-index: 15; pointer-events: none; border: 3px solid var(--c); border-radius: 6px; }
+.tag span { position: absolute; left: -3px; top: -3px; max-width: calc(100% + 6px); padding: 4px 10px 5px; border-radius: 6px 0 6px 0; background: var(--c); color: #0c1b33; font-weight: 500; font-size: 0.95rem; line-height: 1.3; }
+.tag.out span { top: auto; bottom: 100%; border-radius: 6px 6px 0 0; }
+.tag strong { font-weight: 700; }
+
+/* Paint spreading from a cursor */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(crew) { display: none; }
+::view-transition-new(crew), ::view-transition-group(crew) { animation: none; }
+
+@media (max-width: 859px) {
+  .st-bar { padding: 0 12px; }
+  .st-bar strong { display: none; }
+  .st-log { flex: 0 0 auto; height: 2.9em; }
+  .st-log { -webkit-mask-image: none; mask-image: none; }
+  .st-log li:not(:last-child) { display: none; }
+  .st-code { font-size: 0.75rem; }
+  .cur .who { font-size: 0.78rem; padding: 2px 7px 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cur > div, .st-brief .ask i { animation: none; }
+}

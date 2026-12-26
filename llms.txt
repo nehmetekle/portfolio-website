@@ -2,7 +2,7 @@
 
 > Software Engineer based in Paris, France. Software Engineer in alternance at Aether Financial Services from October 2026 (Angular, PHP CodeIgniter); previously Software Engineering Team Lead at YOOVO in Beirut (2024–2026). Studying for a Master's in Web & Mobile Development at Éstiam. Looking for a full-time software engineering role in Paris once the alternance ends.
 
-The website paulnehmetekle.com is an interactive portfolio styled as a retro desktop operating system ("PNT.OS"). This file is a plain-text summary of the same information.
+The website paulnehmetekle.com opens with a scripted animation in which six agents build the page, then shows the finished portfolio, in English and French. This file is a plain-text summary of the same information.
 
 ## Key facts
 
