@@ -14,11 +14,16 @@ const AGENTS = (() => {
 
   const again = sessionStorage.getItem('pnt-rebuild') === '1';
   sessionStorage.removeItem('pnt-rebuild');
-  const willBuild = !FX.reduceMotion && !location.hash && (again || !sessionStorage.getItem('pnt-logged-in'));
+  // Right after an update a browser can briefly mix old and new files. Without all the parts
+  // below there is no build, just the normal desktop.
+  const complete = Boolean(SKYLINE.construct && SKYLINE.tower && LIFE.updateWidgets && LIFE.SPRITE && FRIENDS.BUG_SVG);
+  const willBuild = complete && !FX.reduceMotion && !location.hash && (again || !sessionStorage.getItem('pnt-logged-in'));
 
   // What is up so far, for the skyline
   const site = { sky: 0, far: 0, near: 0, tower: 0, lights: 0 };
-  if (willBuild) {
+  // Called by world.js before anything is shown
+  function prepare() {
+    if (!willBuild) return;
     body.classList.add('constructing');
     SKYLINE.construct(site);
   }
@@ -449,6 +454,7 @@ const AGENTS = (() => {
     whenDone = done;
     try {
       openStage();
+      if (getComputedStyle(stage).position !== 'fixed') throw new Error('agents.css is missing');
       const panel = $('.crew-app', stage);
       panel.animate([{ opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1 }], { duration: 280, easing: 'ease-out' });
       FX.sfx.open();
@@ -492,22 +498,24 @@ const AGENTS = (() => {
   function finish() {
     if (dead) return;
     dead = true;
-    document.removeEventListener('keydown', onKey);
-    SKYLINE.construct(null);
-    LIFE.updateWidgets();
-    body.classList.add('crew-built');
-    body.classList.remove('constructing');
-    document.querySelectorAll('.placed').forEach(el => el.classList.remove('placed'));
-    const icon = $('.desk-icon[data-app="career"]');
-    icon.style.rotate = icon.style.transition = icon.style.transformOrigin = '';
-    $('.widget-clock').style.minHeight = '';
-    skip?.remove();
-    // Leave the copy of Byte up until the real one is there, then clear the stage
+    // Each step on its own, so one failing can't keep the desktop from opening
     const old = stage;
-    old?.querySelectorAll('.agent, .crew-app, .bug, .zap').forEach(el => el.remove());
-    document.addEventListener('pnt:ready', () => old?.remove(), { once: true });
-    setTimeout(() => old?.remove(), 1500);
-    whenDone?.();
+    [
+      () => body.classList.add('crew-built'),
+      () => body.classList.remove('constructing'),
+      () => document.removeEventListener('keydown', onKey),
+      () => skip?.remove(),
+      () => SKYLINE.construct(null),
+      () => LIFE.updateWidgets(),
+      () => document.querySelectorAll('.placed').forEach(el => el.classList.remove('placed')),
+      () => { const { style } = $('.desk-icon[data-app="career"]'); style.rotate = style.transition = style.transformOrigin = ''; },
+      () => { $('.widget-clock').style.minHeight = ''; },
+      // The copy of Byte stays until the real one is there, then the stage is cleared
+      () => old?.querySelectorAll('.agent, .crew-app, .bug, .zap').forEach(el => el.remove()),
+      () => document.addEventListener('pnt:ready', () => old?.remove(), { once: true }),
+      () => setTimeout(() => old?.remove(), 1500),
+      () => whenDone?.(),
+    ].forEach(step => { try { step(); } catch (err) { console.error(err); } });
   }
 
   // From the terminal: reload and go straight to the build
@@ -517,5 +525,5 @@ const AGENTS = (() => {
     location.href = location.pathname + location.search;
   }
 
-  return { willBuild, build, rebuild };
+  return { willBuild, prepare, build, rebuild };
 })();

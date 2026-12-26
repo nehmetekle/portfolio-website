@@ -353,7 +353,7 @@ const COMMANDS = {
   bugs: () => FRIENDS.bugsReport(),
   byte: () => { LIFE.pet.poke(); return '<span class="muted">Byte: beep boop! 🤖</span>'; },
 
-  agents: () => { setTimeout(AGENTS.rebuild, 500); return '<span class="muted">calling the agents…</span>'; },
+  agents: () => { setTimeout(() => AGENTS.rebuild(), 500); return '<span class="muted">calling the agents…</span>'; },
 
   matrix: () => { FX.matrix(desktop); return '<span class="muted">wake up, visitor… (click to exit)</span>'; },
 
@@ -495,9 +495,16 @@ function openStartupWindows() {
   setTimeout(openFromHash, 500);
 }
 
-// The agents build the desktop first, unless the visitor has already seen it this session
+// The agents build the desktop first, unless the visitor has already seen it this session.
+// If agents.js didn't load, the desktop simply opens.
+const agentsReady = typeof AGENTS !== 'undefined' && AGENTS.willBuild && Boolean(AGENTS.prepare);
+if (agentsReady) AGENTS.prepare();
+else {
+  document.body.classList.remove('constructing');
+  SKYLINE.construct?.(null);
+}
 function showDesktop() {
-  AGENTS.willBuild ? AGENTS.build(openStartupWindows) : openStartupWindows();
+  agentsReady ? AGENTS.build(openStartupWindows) : openStartupWindows();
 }
 
 /* ─── Live Paris wallpaper + sound toggle ── */
@@ -591,7 +598,7 @@ if (!SKYLINE.start(document.getElementById('wallpaper'))) {
       ['ok',   '[  OK  ] Starting agentic-ai.service'],
       ['ok',   '[  OK  ] Restoring career/ (2023 — present)'],
       ['warn', '[ INFO ] Locating user… Paris, FR'],
-      ['warn', AGENTS.willBuild ? '[ INFO ] No desktop yet. Sending in the agents…' : '[  OK  ] Reached target: portfolio.target'],
+      ['warn', agentsReady ? '[ INFO ] No desktop yet. Sending in the agents…' : '[  OK  ] Reached target: portfolio.target'],
     ];
     const BOOT_START = 1000, LINE_MS = 140;
     BOOT_LINES.forEach(([cls, text], i) => at(BOOT_START + i * LINE_MS, () => {
